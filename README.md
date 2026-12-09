@@ -1,32 +1,29 @@
-# Community Apps Starter Template
+# Unraid template for Emu Tracker web
 
-Use this repository as a GitHub template when you want a clean starting point for a new Community Apps submission repository.
+The template for [Emu Tracker web](https://github.com/decimus476/emutracker-web) in Unraid's
+**Community Applications** (the Apps tab): [`templates/emutracker-web.xml`](templates/emutracker-web.xml).
 
-## Quick Start
+Emu Tracker downloads the newest releases of emulators, launchers and tools from their official
+release pages and keeps an archive of the older ones. It collects the download files; it doesn't
+install or update the programs themselves.
 
-1. Click **Use this template** on GitHub and create your own repository.
-2. Replace the placeholder values in `ca_profile.xml`, `templates/example-app.xml`, and `plugins/example-plugin.xml`.
-3. Replace `icon.svg` with your own repository icon, or update `ca_profile.xml` to point at a hosted icon you control.
-4. Keep one XML file per Docker app under `templates/`.
-5. Keep one XML wrapper per plugin under `plugins/`.
-6. Delete the example files you do not need.
-7. Commit and push your repository.
-8. Run **Validate** and **Scan** in the Community Apps submit flow: `/submit`.
+## Adding it by hand
 
-## Starter Files
+Until it's in the Apps tab, add it in the Unraid terminal:
 
-- `README.md`: onboarding notes for whoever maintains the repository.
-- `LICENSE`: starter MIT license text. Replace the placeholder copyright line.
-- `.gitignore`: keeps common OS junk out of the repo.
-- `icon.svg`: starter repository icon referenced by `ca_profile.xml`.
-- `ca_profile.xml`: repository overview and support metadata shown in Community Apps.
-- `templates/example-app.xml`: starter Docker application template.
-- `plugins/example-plugin.xml`: starter plugin wrapper.
+```sh
+wget -O /boot/config/plugins/dockerMan/templates-user/emutracker-web.xml \
+    https://raw.githubusercontent.com/decimus476/unraid-templates/main/templates/emutracker-web.xml
+```
 
-## Submission Notes
+then **Docker > Add Container** and choose it under **Template**.
 
-- Keep `ca_profile.xml` in the repository root.
-- Every Docker app entry needs a `<Repository>` tag.
-- Every plugin entry needs a `<PluginURL>` tag.
-- Keep each template's `TemplateURL` pointed at the raw GitHub URL for that exact XML file.
-- Use an OSI-approved license before submitting.
+## For the maintainer
+
+- One XML file per app in `templates/` (only emutracker-web for now; Emu Tracker's command-line
+  template stays in its own repository, in `packaging/docker/unraid/`). `ca_profile.xml` stays at
+  the top of the repository.
+- Each template's `<TemplateURL>` is the raw GitHub address of that file, so installed copies
+  pick up changes.
+- Screenshots are in `screenshots/`, linked from the templates with `<Screenshot>`.
+- Check changes with **Validate** and **Scan** in Community Applications' submit page.
