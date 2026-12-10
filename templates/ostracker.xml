@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!-- Unraid template for OS Tracker's command line (https://github.com/decimus476/ostracker). -->
+<Container version="2">
+  <Name>ostracker</Name>
+  <Repository>ghcr.io/decimus476/ostracker:latest</Repository>
+  <Registry>https://github.com/decimus476/ostracker/pkgs/container/ostracker</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/decimus476/ostracker/issues</Support>
+  <Project>https://github.com/decimus476/ostracker</Project>
+  <TemplateURL>https://raw.githubusercontent.com/decimus476/unraid-templates/main/templates/ostracker.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/decimus476/ostracker/main/packaging/docker/README.md</ReadMe>
+  <Overview>OS Tracker downloads operating system images (Linux distributions, BSDs, rescue tools and appliances such as Proxmox VE, TrueNAS and OPNsense) from their official download servers as new versions come out, checks every file against the project's checksums and signatures, and keeps an archive of older versions. This is its command line: it runs once, downloads anything new and stops. Start it on a schedule with the User Scripts plugin (docker start -a ostracker). Choose what to follow first, in the Unraid terminal (see the README).</Overview>
+  <Category>Downloaders: Tools:</Category>
+  <ExtraSearchTerms>iso linux bsd images distributions archive mirror</ExtraSearchTerms>
+  <License>GPL-3.0-or-later</License>
+  <Changes>0.2.0: the first image.</Changes>
+  <ExtraParams/>
+  <PostArgs/>
+  <Config Name="Collection" Target="/data" Default="/mnt/user/isos" Mode="rw" Description="Your collection: linux/, bsd/... are kept in it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/isos</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/ostracker" Mode="rw" Description="OS Tracker's settings (ostracker/settings.json) and cache." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/ostracker</Config>
+  <Config Name="GitHub token" Target="OSTRACKER_GITHUB_TOKEN" Default="" Mode="" Description="Optional: only two systems come from GitHub, and 60 checks an hour without a token is usually plenty. A fine-grained token with read-only access to public repositories is enough." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User the files are written as (99 = nobody, Unraid's default for shares)." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group the files are written as (100 = users)." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="000" Mode="" Description="000 lets every user of the share change the files, as Unraid shares usually do." Type="Variable" Display="advanced" Required="false" Mask="false">000</Config>
+</Container>
