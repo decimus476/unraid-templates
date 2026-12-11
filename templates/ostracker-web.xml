@@ -24,6 +24,7 @@
   <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/catalogue-terminal.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/phone-catalogue.png</Screenshot>
   <WebUI>http://[IP]:[PORT:8356]/</WebUI>
+  <Icon>https://raw.githubusercontent.com/decimus476/ostracker-web/main/assets/logo.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <Config Name="Web UI port" Target="8356" Default="8356" Mode="tcp" Description="The port the page is served on." Type="Port" Display="always" Required="true" Mask="false">8356</Config>
