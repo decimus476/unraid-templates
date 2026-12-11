@@ -15,7 +15,12 @@
   <Category>Downloaders: Tools:</Category>
   <ExtraSearchTerms>iso linux bsd operating system images archive checksum signature</ExtraSearchTerms>
   <License>GPL-3.0-or-later</License>
-  <Changes>0.1.0: the first release.</Changes>
+  <Changes>### 0.2.0 (2026-12-11)
+- Follow: a Newest box before each system's releases. It follows the newest release and moves on to the next one by itself, once the new one has every edition you follow. Releases it moves past keep their files until you trim or delete them.
+- Built on OS Tracker 0.5.0.
+
+### 0.1.0 (2026-12-11)
+- The first release.</Changes>
   <Date>2026-12-11</Date>
   <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/catalogue.png</Screenshot>
   <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/follow.png</Screenshot>
