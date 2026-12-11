@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<!-- Unraid template for OS Tracker web (https://github.com/decimus476/ostracker-web). -->
+<Container version="2">
+  <Name>ostracker-web</Name>
+  <Repository>ghcr.io/decimus476/ostracker-web:latest</Repository>
+  <Registry>https://github.com/decimus476/ostracker-web/pkgs/container/ostracker-web</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/decimus476/ostracker-web/issues</Support>
+  <Project>https://github.com/decimus476/ostracker-web</Project>
+  <TemplateURL>https://raw.githubusercontent.com/decimus476/unraid-templates/main/templates/ostracker-web.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/decimus476/ostracker-web/main/README.md</ReadMe>
+  <Overview>OS Tracker in the browser. Downloads operating system images (Linux distributions, BSDs, rescue tools and appliances) from their official download servers as new versions come out, checks every file against the project's checksums and signatures, and keeps an archive of older versions. It's an archival tool: it doesn't install, flash or set up anything. Choose what to follow, see what's new, download, verify and trim from any browser, your phone too, and run a daily schedule. OS Tracker's command line is in the container too. Sign in with the user name and password set here. It's made for your home network: to use it while you're away, use a VPN (see the project's README).</Overview>
+  <Category>Downloaders: Tools:</Category>
+  <ExtraSearchTerms>iso linux bsd operating system images archive checksum signature</ExtraSearchTerms>
+  <License>GPL-3.0-or-later</License>
+  <Changes>0.1.0: the first release.</Changes>
+  <Date>2026-12-11</Date>
+  <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/catalogue.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/follow.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/files.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/settings.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/catalogue-terminal.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/decimus476/unraid-templates/main/screenshots/ostracker-web/phone-catalogue.png</Screenshot>
+  <WebUI>http://[IP]:[PORT:8356]/</WebUI>
+  <ExtraParams/>
+  <PostArgs/>
+  <Config Name="Web UI port" Target="8356" Default="8356" Mode="tcp" Description="The port the page is served on." Type="Port" Display="always" Required="true" Mask="false">8356</Config>
+  <Config Name="Collection" Target="/data" Default="/mnt/user/isos" Mode="rw" Description="Your collection: linux/, bsd/... are kept in it. The same folder as OS Tracker's command-line container, if you use it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/isos</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/ostracker-web" Mode="rw" Description="Settings, the GitHub token and the cache. Moving over from OS Tracker's command-line container? Use its folder (/mnt/user/appdata/ostracker) to keep what you follow, and stop that container." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/ostracker-web</Config>
+  <Config Name="Password" Target="OSTRACKER_WEB_PASSWORD" Default="" Mode="" Description="The password to sign in with. Required: the container doesn't start without one." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="User name" Target="OSTRACKER_WEB_USER" Default="admin" Mode="" Description="The user name to sign in with." Type="Variable" Display="always" Required="false" Mask="false">admin</Config>
+  <Config Name="GitHub token" Target="OSTRACKER_GITHUB_TOKEN" Default="" Mode="" Description="Optional: a few systems are checked through GitHub, and 60 checks an hour without a token is usually plenty. A fine-grained token with read-only access to public repositories is enough. It can also be added later in the page's Settings." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Trusted proxies" Target="OSTRACKER_WEB_TRUSTED_PROXIES" Default="" Mode="" Description="Only behind a reverse proxy: its address, or the range of its Docker network (e.g. 172.18.0.0/16). Then wrong passwords are counted per visitor, not for everyone at once." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User the files are written as (99 = nobody, Unraid's default for shares)." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group the files are written as (100 = users)." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+  <Config Name="UMASK" Target="UMASK" Default="000" Mode="" Description="000 lets every user of the share change the files, as Unraid shares usually do." Type="Variable" Display="advanced" Required="false" Mask="false">000</Config>
+</Container>

@@ -3,6 +3,7 @@
 Templates for Unraid's **Community Applications** (the Apps tab):
 
 - [Emu Tracker web](https://github.com/decimus476/emutracker-web): [`templates/emutracker-web.xml`](templates/emutracker-web.xml)
+- [OS Tracker web](https://github.com/decimus476/ostracker-web): [`templates/ostracker-web.xml`](templates/ostracker-web.xml)
 - [OS Tracker](https://github.com/decimus476/ostracker) (command line, run on a schedule):
   [`templates/ostracker.xml`](templates/ostracker.xml). Setup: the project's
   [packaging/docker/README.md](https://github.com/decimus476/ostracker/blob/main/packaging/docker/README.md).
@@ -15,11 +16,14 @@ signatures.
 
 ## Adding one by hand
 
-Until it's in the Apps tab, add it in the Unraid terminal (`emutracker-web` or `ostracker`):
+Until it's in the Apps tab, add it in the Unraid terminal (`emutracker-web`, `ostracker-web` or
+`ostracker`):
 
 ```sh
 wget -O /boot/config/plugins/dockerMan/templates-user/emutracker-web.xml \
     https://raw.githubusercontent.com/decimus476/unraid-templates/main/templates/emutracker-web.xml
+wget -O /boot/config/plugins/dockerMan/templates-user/ostracker-web.xml \
+    https://raw.githubusercontent.com/decimus476/unraid-templates/main/templates/ostracker-web.xml
 wget -O /boot/config/plugins/dockerMan/templates-user/ostracker.xml \
     https://raw.githubusercontent.com/decimus476/unraid-templates/main/templates/ostracker.xml
 ```
@@ -28,7 +32,7 @@ then **Docker > Add Container** and choose it under **Template**.
 
 ## For the maintainer
 
-- One XML file per app in `templates/` (emutracker-web and ostracker; Emu Tracker's command-line
+- One XML file per app in `templates/` (emutracker-web, ostracker-web and ostracker; Emu Tracker's command-line
   template stays in its own repository, in `packaging/docker/unraid/`). `ca_profile.xml` stays at
   the top of the repository.
 - Each template's `<TemplateURL>` is the raw GitHub address of that file, so installed copies
