@@ -16,7 +16,7 @@
   <ExtraSearchTerms>iso linux bsd images distributions archive mirror</ExtraSearchTerms>
   <License>GPL-3.0-or-later</License>
   <Changes>0.2.0: the first image.</Changes>
-  <Icon>https://raw.githubusercontent.com/decimus476/ostracker/main/assets/logo.png</Icon>
+  <Icon>https://raw.githubusercontent.com/decimus476/ostracker/main/assets/icon.png</Icon>
   <ExtraParams/>
   <PostArgs/>
   <Config Name="Collection" Target="/data" Default="/mnt/user/isos" Mode="rw" Description="Your collection: linux/, bsd/... are kept in it." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/isos</Config>

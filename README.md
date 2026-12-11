@@ -37,7 +37,7 @@ then **Docker > Add Container** and choose it under **Template**.
   the top of the repository.
 - Each template's `<TemplateURL>` is the raw GitHub address of that file, so installed copies
   pick up changes.
-- OS Tracker's icons are linked from its own repositories (`assets/logo.png` in ostracker and
+- OS Tracker's icons are linked from its own repositories (`assets/icon.png` in ostracker and
   ostracker-web); `icon.png` here is Emu Tracker's.
 - Screenshots are in `screenshots/`, linked from the templates with `<Screenshot>`.
 - Check changes with **Validate** and **Scan** in Community Applications' submit page.
